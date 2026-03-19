@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하이테크 전문 서치펌 | TechSearch Partners</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A2540',
+                        secondary: '#0066FF',
+                        background: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .bg-hero {
+            background-image: linear-gradient(rgba(10, 37, 64, 0.8), rgba(10, 37, 64, 0.9)), url('https://loremflickr.com/1600/900/technology,business');
+            background-size: cover;
+            background-position: center;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-background text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Header / Navigation -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('view-home')">
+                    <i class="fa-solid fa-microchip text-secondary text-2xl mr-2"></i>
+                    <span class="font-bold text-xl text-primary tracking-tight">TechSearch Partners</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="navigateTo('view-home')" class="text-gray-600 hover:text-secondary font-medium transition-colors">홈</button>
+                    <button onclick="navigateTo('view-sub1')" class="text-gray-600 hover:text-secondary font-medium transition-colors">전문 분야</button>
+                    <button onclick="navigateTo('view-sub2')" class="text-gray-600 hover:text-secondary font-medium transition-colors">서비스</button>
+                    <button onclick="navigateTo('view-sub3')" class="text-gray-600 hover:text-secondary font-medium transition-colors">회사 소개</button>
+                </nav>
+                <div class="hidden md:flex items-center">
+                    <button onclick="navigateTo('view-sub4')" class="bg-secondary hover:bg-blue-700 text-white px-6 py-2.5 rounded-md font-medium transition-colors shadow-md hover:shadow-lg">
+                        의뢰하기
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow pt-20">
+
+        <!-- ==================== MAIN PAGE (Landing) ==================== -->
+        <div id="view-home" class="view-section fade-in block">
+            
+            <!-- Hero Section -->
+            <section class="bg-hero min-h-[85vh] flex items-center justify-center text-center px-4">
+                <div class="max-w-4xl mx-auto">
+                    <span class="text-secondary font-bold tracking-wider uppercase text-sm mb-4 block">High-Tech Recruitment Consulting</span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                        상위 1% 하이테크 전문가,<br>당신의 비즈니스 혁신을 완성합니다.
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
+                        AI, 클라우드, 빅데이터 등 첨단 IT 산업에 특화된 심층적인 인재 네트워크.<br>
+                        단순 이력서 전달이 아닌, 기술 역량과 기업 문화를 모두 고려한 정밀 매칭을 제공합니다.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="navigateTo('view-sub4')" class="bg-secondary hover:bg-blue-600 text-white px-8 py-4 rounded-md font-bold text-lg transition-all shadow-lg hover:shadow-blue-500/30">
+                            인재 추천 의뢰하기
+                        </button>
+                        <button onclick="navigateTo('view-sub1')" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-4 rounded-md font-bold text-lg transition-all backdrop-blur-sm">
+                            전문 분야 보기
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expertise (Features) Section -->
+            <section class="py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-primary mb-4">핵심 전문 분야</h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto">급변하는 기술 트렌드에 발맞춰, 검증된 최고 수준의 엔지니어와 리더급 인재를 확보하고 있습니다.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Feature 1 -->
+                        <div class="bg-background rounded-xl p-8 border border-gray-100 hover:shadow-xl transition-shadow duration-300 group">
+                            <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                                <i class="fa-solid fa-brain text-2xl text-secondary group-hover:text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary mb-3">AI & Data Science</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">머신러닝 엔지니어, 데이터 사이언티스트, AI 리서처 등 데이터 기반 혁신을 이끌 인재.</p>
+                            <img src="https://loremflickr.com/1600/900/artificialintelligence" alt="AI" class="w-full h-32 object-cover rounded-md mt-4 opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="bg-background rounded-xl p-8 border border-gray-100 hover:shadow-xl transition-shadow duration-300 group">
+                            <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                                <i class="fa-solid fa-cloud text-2xl text-secondary group-hover:text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary mb-3">Cloud & DevOps</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">AWS/GCP/Azure 아키텍트, SRE, 인프라 자동화 전문가 등 안정적인 시스템 구축 인재.</p>
+                            <img src="https://loremflickr.com/1600/900/cloudcomputing" alt="Cloud" class="w-full h-32 object-cover rounded-md mt-4 opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="bg-background rounded-xl p-8 border border-gray-100 hover:shadow-xl transition-shadow duration-300 group">
+                            <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                                <i class="fa-solid fa-shield-halved text-2xl text-secondary group-hover:text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary mb-3">Cyber Security</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">보안 아키텍트, 모의해킹 전문가, CISO 등 기업의 핵심 자산을 보호할 보안 전문가.</p>
+                            <img src="https://loremflickr.com/1600/900/cybersecurity" alt="Security" class="w-full h-32 object-cover rounded-md mt-4 opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Success Stories (Proof) Section -->
+            <section class="py-20 bg-primary text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <span class="text-secondary font-semibold tracking-wider text-sm mb-2 block">Proven Results</span>
+                            <h2 class="text-3xl font-bold mb-6">숫자로 증명하는<br>채용 성공 스토리</h2>
+                            <p class="text-gray-300 mb-8 leading-relaxed">
+                                업계 전문가 출신 컨설턴트의 철저한 사전 검증을 통해, 고객사의 요구사항에 완벽히 부합하는 인재를 신속하게 추천합니다.
+                            </p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <div class="text-4xl font-black text-secondary mb-2">95<span class="text-2xl">%</span></div>
+                                    <div class="text-sm text-gray-400">수습기간 통과율</div>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-black text-secondary mb-2">14<span class="text-2xl">일</span></div>
+                                    <div class="text-sm text-gray-400">평균 핵심인재 추천 리드타임</div>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-black text-secondary mb-2">500<span class="text-2xl">+</span></div>
+                                    <div class="text-sm text-gray-400">누적 하이테크 채용 성공</div>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-black text-secondary mb-2">Top 10</div>
+                                    <div class="text-sm text-gray-400">국내 주요 IT 기업 파트너십</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <img src="https://loremflickr.com/1600/900/meeting" alt="Success Meeting" class="rounded-lg shadow-2xl border border-gray-700">
+                            <div class="absolute -bottom-6 -left-6 bg-white text-primary p-6 rounded-lg shadow-xl hidden md:block">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xl">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-lg">채용 만족도 1위</div>
+                                        <div class="text-sm text-gray-500">2023년 하이테크 부문</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-24 bg-background">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">최고의 인재가 회사의 미래를 결정합니다.</h2>
+                    <p class="text-xl text-gray-600 mb-10">지금 바로 TechSearch Partners의 전문 컨설턴트와 상의하세요.</p>
+                    <button onclick="navigateTo('view-sub4')" class="bg-secondary hover:bg-blue-700 text-white px-10 py-4 rounded-md font-bold text-lg transition-colors shadow-lg">
+                        무료 채용 컨설팅 신청하기
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== SUB PAGE 1: 상세 정보 (Expertise) ==================== -->
+        <div id="view-sub1" class="view-section fade-in hidden">
+            <div class="bg-primary pt-16 pb-24 text-center text-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <button onclick="navigateTo('view-home')" class="text-gray-300 hover:text-white mb-8 flex items-center justify-center mx-auto transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> 메인으로 돌아가기
+                    </button>
+                    <h1 class="text-4xl font-bold mb-4">상세 정보</h1>
+                    <p class="text-xl text-gray-300">하이테크 산업별 특화된 인재 풀 및 전문 분야 안내</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 -mt-16 relative z-10">
+                <div class="bg-white rounded-xl shadow-xl p-8 md:p-12 border border-gray-100">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16 border-b border-gray-100 pb-16">
+                        <div>
+                            <h2 class="text-2xl font-bold text-primary mb-4 flex items-center"><i class="fa-solid fa-robot text-secondary mr-3"></i> AI & Machine Learning</h2>
+                            <p class="text-gray-600 mb-6">생성형 AI, 컴퓨터 비전, 자연어 처리(NLP) 등 최신 AI 기술을 비즈니스에 적용할 수 있는 석/박사급 핵심 연구원 및 엔지니어 네트워크를 보유하고 있습니다.</p>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> LLM/Generative AI Engineer</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Computer Vision Researcher</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> MLOps Engineer</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-6 border border-gray-200 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary mb-1">1,200+</div>
+                                <div class="text-sm text-gray-500">확보된 AI 분야 인재 DB</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16 border-b border-gray-100 pb-16">
+                        <div class="order-2 md:order-1 bg-gray-50 rounded-lg p-6 border border-gray-200 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary mb-1">850+</div>
+                                <div class="text-sm text-gray-500">확보된 Cloud/Infra 분야 인재 DB</div>
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <h2 class="text-2xl font-bold text-primary mb-4 flex items-center"><i class="fa-solid fa-server text-secondary mr-3"></i> Cloud & Infrastructure</h2>
+                            <p class="text-gray-600 mb-6">대규모 트래픽 처리, 마이크로서비스 아키텍처(MSA) 전환, 클라우드 네이티브 환경 구축을 리드할 시니어급 엔지니어를 추천합니다.</p>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Cloud Solutions Architect</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> DevOps / SRE</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Backend Engineer (Java, Go, Python)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h2 class="text-2xl font-bold text-primary mb-4 flex items-center"><i class="fa-solid fa-chart-pie text-secondary mr-3"></i> Data & Analytics</h2>
+                            <p class="text-gray-600 mb-6">데이터 파이프라인 구축부터 비즈니스 인사이트 도출까지, 데이터의 가치를 극대화할 수 있는 전문가 그룹입니다.</p>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Data Engineer (Hadoop, Spark, Kafka)</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Data Scientist</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i> BI / Data Analyst</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-6 border border-gray-200 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary mb-1">900+</div>
+                                <div class="text-sm text-gray-500">확보된 Data 분야 인재 DB</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SUB PAGE 2: 기능/서비스 (Services) ==================== -->
+        <div id="view-sub2" class="view-section fade-in hidden">
+            <div class="bg-primary pt-16 pb-24 text-center text-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <button onclick="navigateTo('view-home')" class="text-gray-300 hover:text-white mb-8 flex items-center justify-center mx-auto transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> 메인으로 돌아가기
+                    </button>
+                    <h1 class="text-4xl font-bold mb-4">서비스 프로세스</h1>
+                    <p class="text-xl text-gray-300">요구사항 분석부터 사후 관리까지, 체계적인 헤드헌팅 서비스</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="relative border-l-4 border-blue-200 ml-3 md:ml-0 md:pl-0">
+                    
+                    <!-- Step 1 -->
+                    <div class="mb-12 relative pl-8 md:pl-0">
+                        <div class="absolute w-8 h-8 bg-secondary rounded-full -left-[18px] md:left-1/2 md:-ml-4 flex items-center justify-center text-white font-bold border-4 border-white shadow-sm z-10">1</div>
+                        <div class="md:w-1/2 md:pr-12 md:text-right md:ml-0">
+                            <h3 class="text-xl font-bold text-primary mb-2">JD 분석 및 채용 전략 수립</h3>
+                            <p class="text-gray-600 text-sm">고객사 방문 또는 화상 미팅을 통해 기업 문화, 직무 요구사항(Hard/Soft Skills), 처우 수준을 심층 분석하여 맞춤형 소싱 전략을 수립합니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="mb-12 relative pl-8 md:pl-0">
+                        <div class="absolute w-8 h-8 bg-secondary rounded-full -left-[18px] md:left-1/2 md:-ml-4 flex items-center justify-center text-white font-bold border-4 border-white shadow-sm z-10">2</div>
+                        <div class="md:w-1/2 md:pl-12 md:ml-auto">
+                            <h3 class="text-xl font-bold text-primary mb-2">타겟 인재 소싱 및 스크리닝</h3>
+                            <p class="text-gray-600 text-sm">자체 DB 및 다양한 채널을 활용하여 롱리스트를 구축하고, 전문 컨설턴트의 1차 인터뷰를 통해 기술력과 핏을 검증한 숏리스트를 도출합니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="mb-12 relative pl-8 md:pl-0">
+                        <div class="absolute w-8 h-8 bg-secondary rounded-full -left-[18px] md:left-1/2 md:-ml-4 flex items-center justify-center text-white font-bold border-4 border-white shadow-sm z-10">3</div>
+                        <div class="md:w-1/2 md:pr-12 md:text-right md:ml-0">
+                            <h3 class="text-xl font-bold text-primary mb-2">후보자 추천 및 면접 조율</h3>
+                            <p class="text-gray-600 text-sm">상세한 추천 사유서와 함께 검증된 이력서를 제공하며, 고객사와 후보자 간의 원활한 면접 일정을 조율하고 피드백을 관리합니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="mb-12 relative pl-8 md:pl-0">
+                        <div class="absolute w-8 h-8 bg-secondary rounded-full -left-[18px] md:left-1/2 md:-ml-4 flex items-center justify-center text-white font-bold border-4 border-white shadow-sm z-10">4</div>
+                        <div class="md:w-1/2 md:pl-12 md:ml-auto">
+                            <h3 class="text-xl font-bold text-primary mb-2">처우 협의 및 레퍼런스 체크</h3>
+                            <p class="text-gray-600 text-sm">최종 합격자에 대한 연봉 및 처우 협상을 전문적으로 대행하며, 필요시 심층적인 평판 조회(Reference Check) 서비스를 제공합니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative pl-8 md:pl-0">
+                        <div class="absolute w-8 h-8 bg-primary rounded-full -left-[18px] md:left-1/2 md:-ml-4 flex items-center justify-center text-white font-bold border-4 border-white shadow-sm z-10"><i class="fa-solid fa-flag text-xs"></i></div>
+                        <div class="md:w-1/2 md:pr-12 md:text-right md:ml-0">
+                            <h3 class="text-xl font-bold text-primary mb-2">입사 및 사후 관리</h3>
+                            <p class="text-gray-600 text-sm">성공적인 온보딩을 지원하며, 입사 후에도 주기적인 팔로우업을 통해 후보자의 안정적인 정착을 돕습니다.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SUB PAGE 3: 소개/안내 (About) ==================== -->
+        <div id="view-sub3" class="view-section fade-in hidden">
+            <div class="bg-primary pt-16 pb-24 text-center text-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <button onclick="navigateTo('view-home')" class="text-gray-300 hover:text-white mb-8 flex items-center justify-center mx-auto transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> 메인으로 돌아가기
+                    </button>
+                    <h1 class="text-4xl font-bold mb-4">회사 소개</h1>
+                    <p class="text-xl text-gray-300">하이테크 산업의 성장을 견인하는 파트너</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <!-- Vision -->
+                <div class="text-center max-w-3xl mx-auto mb-20">
+                    <h2 class="text-3xl font-bold text-primary mb-6">"Connecting Tech Talent with Future Innovators"</h2>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        TechSearch Partners는 단순한 채용 대행을 넘어, 기업의 기술적 비전을 이해하고 이를 실현할 수 있는 최적의 인재를 연결하는 브릿지 역할을 합니다. IT/Tech 백그라운드를 가진 수석 컨설턴트들이 깊이 있는 산업 이해도를 바탕으로 차원이 다른 매칭 퀄리티를 제공합니다.
+                    </p>
+                </div>
+
+                <!-- Team -->
+                <h3 class="text-2xl font-bold text-primary mb-8 text-center border-b pb-4">핵심 컨설턴트 팀</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Consultant 1 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                        <img src="https://loremflickr.com/1600/900/portrait,professional,man" alt="Consultant" class="w-full h-64 object-cover object-top">
+                        <div class="p-6">
+                            <div class="text-secondary font-bold text-sm mb-1">대표 / 수석 컨설턴트</div>
+                            <h4 class="text-xl font-bold text-primary mb-3">김테크 대표</h4>
+                            <p class="text-gray-600 text-sm mb-4">前 글로벌 IT 기업 개발 팀장 출신. 10년 이상의 IT 개발 경력을 바탕으로 C-Level 및 아키텍트급 인재 소싱 전문가.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Executive Search</span>
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Cloud/Infra</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Consultant 2 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                        <img src="https://loremflickr.com/1600/900/portrait,professional,woman" alt="Consultant" class="w-full h-64 object-cover object-top">
+                        <div class="p-6">
+                            <div class="text-secondary font-bold text-sm mb-1">시니어 컨설턴트</div>
+                            <h4 class="text-xl font-bold text-primary mb-3">이데이터 이사</h4>
+                            <p class="text-gray-600 text-sm mb-4">데이터 분석 및 AI 분야 전문 헤드헌터. 다수의 유니콘 스타트업 데이터 팀 빌딩 성공 사례 보유.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">AI/ML</span>
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Data Science</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Consultant 3 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                        <img src="https://loremflickr.com/1600/900/portrait,business,man" alt="Consultant" class="w-full h-64 object-cover object-top">
+                        <div class="p-6">
+                            <div class="text-secondary font-bold text-sm mb-1">책임 컨설턴트</div>
+                            <h4 class="text-xl font-bold text-primary mb-3">박보안 팀장</h4>
+                            <p class="text-gray-600 text-sm mb-4">사이버 보안 및 정보보호 분야 특화. 금융권 및 대기업 보안 조직 셋업 프로젝트 다수 수행.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Cyber Security</span>
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">DevSecOps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SUB PAGE 4: 문의/지원 (Contact) ==================== -->
+        <div id="view-sub4" class="view-section fade-in hidden">
+            <div class="bg-primary pt-16 pb-24 text-center text-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <button onclick="navigateTo('view-home')" class="text-gray-300 hover:text-white mb-8 flex items-center justify-center mx-auto transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> 메인으로 돌아가기
+                    </button>
+                    <h1 class="text-4xl font-bold mb-4">인재 추천 의뢰</h1>
+                    <p class="text-xl text-gray-300">귀사의 혁신을 함께할 최고의 인재를 찾아드립니다.</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 -mt-16 relative z-10">
+                <div class="bg-white rounded-xl shadow-2xl p-8 md:p-12 border border-gray-100">
+                    <form onsubmit="event.preventDefault(); alert('의뢰가 성공적으로 접수되었습니다. 담당 컨설턴트가 곧 연락드리겠습니다.'); navigateTo('view-home');">
+                        
+                        <h3 class="text-xl font-bold text-primary mb-6 border-b pb-2">기업 정보</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">기업명 *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-secondary focus:border-secondary transition-colors" placeholder="주식회사 테크컴퍼니">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">담당자 성함/직급 *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-secondary focus:border-secondary transition-colors" placeholder="홍길동 인사팀장">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">이메일 *</label>
+                                <input type="email" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-secondary focus:border-secondary transition-colors" placeholder="hr@company.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">연락처 *</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-secondary focus:border-secondary transition-colors" placeholder="010-0000-0000">
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-primary mb-6 border-b pb-2">채용 정보</h3>
+                        <div class="space-y-6 mb-8">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">채용 희망 직무 (분야) *</label>
+                                <select required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-secondary focus:border-secondary transition-colors bg-white">
+                                    <option value="" disabled selected>선택해주세요</option>
+                                    <option value="ai">AI / Machine Learning</option>
+                                    <option value="cloud">Cloud / DevOps / Infra</option>
+                                    <option value="data">Data Science / Engineering</option>
+                                    <option value="security">Cyber Security</option>
+                                    <option value="backend">Backend Engineering</option>
+                                    <option value="executive">C-Level / Executive</option>
+                                    <option value="other">기타</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">요구 경력 연차</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center"><input type="radio" name="exp" class="mr-2 text-secondary focus:ring-secondary"> 3-5년</label>
+                                    <label class="flex items-center"><input type="radio" name="exp" class="mr-2 text-secondary focus:ring-secondary"> 5-10년</label>
+                                    <label class="flex items-center"><input type="radio" name="exp" class="mr-2 text-secondary focus:ring-secondary"> 10년 이상 (리더급)</label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">상세 요구사항 (JD 첨부 대용) *</label>
+                                <textarea required rows="5" class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-secondary focus:border-secondary transition-colors" placeholder="필요한 기술 스택, 주요 업무, 우대 사항 등을 간략히 적어주세요."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="bg-primary hover:bg-gray-800 text-white w-full md:w-auto px-12 py-4 rounded-md font-bold text-lg transition-colors shadow-lg">
+                                의뢰서 제출하기
+                            </button>
+                            <p class="text-sm text-gray-500 mt-4">제출된 정보는 철저히 보안 유지되며, 영업일 기준 24시간 내에 연락드립니다.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-microchip text-secondary text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-white tracking-tight">TechSearch Partners</span>
+                    </div>
+                    <p class="text-sm mb-4 max-w-sm">
+                        하이테크 산업에 특화된 B2B 프리미엄 채용 컨설팅 그룹.<br>
+                        기업의 비전과 기술 역량을 완벽히 매칭합니다.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigateTo('view-home')" class="hover:text-white transition-colors">홈</button></li>
+                        <li><button onclick="navigateTo('view-sub1')" class="hover:text-white transition-colors">전문 분야</button></li>
+                        <li><button onclick="navigateTo('view-sub2')" class="hover:text-white transition-colors">서비스 프로세스</button></li>
+                        <li><button onclick="navigateTo('view-sub3')" class="hover:text-white transition-colors">회사 소개</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fa-solid fa-envelope mr-2"></i> contact@techsearch.co.kr</li>
+                        <li><i class="fa-solid fa-phone mr-2"></i> 02-1234-5678</li>
+                        <li><i class="fa-solid fa-building mr-2"></i> 서울특별시 강남구 테헤란로 123, 45층</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-sm text-center">
+                &copy; 2023 TechSearch Partners. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SPA Navigation Script -->
+    <script>
+        function navigateTo(viewId) {
+            // Hide all views
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(view => {
+                view.classList.add('hidden');
+                view.classList.remove('block');
+            });
+
+            // Show selected view
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                targetView.classList.add('block');
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
